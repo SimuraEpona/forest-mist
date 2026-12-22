@@ -50,11 +50,9 @@ export const register: Register = on => {
       $.ui.toast(unpainted)
     }
 
-    const set = await $.theme.set(LOOK)
-
-    if (!set.isDrawn) {
-      $.ui.status(set.reason)
-    }
+    // Not drawn on a terminal is expected: the theme stands and draws when an
+    // app attaches, so say nothing here. `/forest` still reports the reason.
+    await $.theme.set(LOOK)
 
     await $.command.register({ name: 'plain', description: 'Take the forest mist theme off' })
     await $.command.register({ name: 'forest', description: 'Put the forest mist theme back on' })
